@@ -46,6 +46,10 @@ public class Car {
         return name;
     }
 
+    public String getId() {
+        return id;
+    }
+
     @Override
     public String toString() {
         return name + " " + color + " " + year + " " + manufacturer;

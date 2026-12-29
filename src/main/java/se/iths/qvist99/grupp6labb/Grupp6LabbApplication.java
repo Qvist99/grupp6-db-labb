@@ -1,5 +1,6 @@
 package se.iths.qvist99.grupp6labb;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -8,6 +9,8 @@ import se.iths.qvist99.grupp6labb.repository.CarRepository;
 
 @SpringBootApplication
 public class Grupp6LabbApplication implements CommandLineRunner {
+    @Value("${app.run.enabled:true}")
+    private boolean runEnabled;
     private final CarRepository carRepository;
 
     public Grupp6LabbApplication(CarRepository carRepository) {
@@ -21,6 +24,11 @@ public class Grupp6LabbApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+       if (!runEnabled) {
+            return;
+        }
+      
+      
         saveCar();
         listCars();
     }
@@ -37,6 +45,5 @@ public class Grupp6LabbApplication implements CommandLineRunner {
     private void listCars() {
         carRepository.findAll().forEach(car -> IO.println(car.toString()));
     }
-
-
 }
+

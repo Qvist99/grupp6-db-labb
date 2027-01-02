@@ -24,11 +24,11 @@ public class Grupp6LabbApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-       if (!runEnabled) {
+        if (!runEnabled) {
             return;
         }
-      
-      
+
+
         saveCar();
         listCars();
     }
@@ -46,4 +46,3 @@ public class Grupp6LabbApplication implements CommandLineRunner {
         carRepository.findAll().forEach(car -> IO.println(car.toString()));
     }
 }
-
